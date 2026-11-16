@@ -1,7 +1,7 @@
 import { ClerkProvider, SignIn, SignUp, Show } from '@clerk/react';
 import { publishableKeyFromHost } from '@clerk/react/internal';
 import { shadcn } from '@clerk/themes';
-import { ArrowRight, BookOpen, Building2, Cpu, Gamepad2, Laptop, LockKeyhole, Search, Sparkles } from 'lucide-react';
+import { ArrowRight, Building2, Cpu, Gamepad2, Laptop, LockKeyhole, Sparkles } from 'lucide-react';
 import { Link, Redirect, Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 import { MemberApp } from './components/member-app';
 
@@ -78,7 +78,7 @@ function Brand({ mobile = false }: { mobile?: boolean }) {
       <img src={`${basePath}/logo.svg`} alt="" />
       <span>
         <span className="brand-name">Panel of Experts</span>
-        <span className="brand-caption">Tech, seen more clearly</span>
+        <span className="brand-caption">COMPANIES · PC BUILDER</span>
       </span>
     </Link>
   );
@@ -90,24 +90,24 @@ function LandingPage() {
       <nav className="site-nav" aria-label="Main navigation">
         <Brand />
         <div className="nav-links">
-          <a href="#how-it-works">How it works</a>
-          <a href="#point-of-view">Our approach</a>
+          <a href="#companies">Tech companies</a>
+          <a href="#game">PC building game</a>
           <Link href="/sign-in" className="nav-signin" data-testid="link-sign-in-nav">Member sign in</Link>
         </div>
       </nav>
 
       <section className="hero">
         <div className="hero-copy-block">
-          <div className="eyebrow">A private research desk for technology brands</div>
-          <h1>A better view<br />of the tech<br /><em>you choose.</em></h1>
-          <p className="hero-copy">Build a private panel of technology companies like ROG (ASUS), NVIDIA, and MSI. Keep questions, comparisons, and your own research together in one place.</p>
+          <div className="eyebrow">Leading PC brands · One building game</div>
+          <h1>Great tech<br />companies.<br /><em>Your PC shop.</em></h1>
+          <p className="hero-copy">Browse a curated panel of leading computer and gaming companies, then build, buy, and sell PCs in the simulator.</p>
           <div className="hero-actions">
             <Link href="/sign-up" className="button-primary" data-testid="link-create-account">
               Create account <ArrowRight size={16} />
             </Link>
             <Link href="/sign-in" className="button-outline" data-testid="link-sign-in-hero">Sign in</Link>
           </div>
-          <div className="hero-note"><LockKeyhole size={13} /> A private space for members</div>
+          <div className="hero-note"><LockKeyhole size={13} /> Your company panel and PC shop game</div>
         </div>
         <div className="hero-art" aria-hidden="true">
           <div className="orbit orbit-one" />
@@ -116,77 +116,77 @@ function LandingPage() {
           <div className="orbit-dot dot-a" />
           <div className="orbit-dot dot-b" />
           <div className="orbit-dot dot-c" />
-          <div className="orbit-tag tag-top"><strong>Your tech panel</strong><span>Brands you compare</span></div>
-          <div className="orbit-tag tag-right"><strong>A clear question</strong><span>Research, not contact</span></div>
-          <div className="orbit-tag tag-bottom"><strong>Your own record</strong><span>Notes you keep</span></div>
+          <div className="orbit-tag tag-top"><strong>Tech companies</strong><span>Featured PC brands</span></div>
+          <div className="orbit-tag tag-right"><strong>Build a PC</strong><span>Check every part</span></div>
+          <div className="orbit-tag tag-bottom"><strong>Buy · build · sell</strong><span>Start with $10,000</span></div>
           <div className="art-center">
             <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
               <circle cx="50" cy="50" r="34" stroke="currentColor" strokeWidth="1.5" />
               <circle cx="50" cy="50" r="22" stroke="currentColor" strokeWidth="1" strokeDasharray="2 4" opacity=".55" />
               <path d="M50 26v48M26 50h48" stroke="currentColor" strokeWidth="1.2" opacity=".55" />
-              <path d="m61 38-7 16-16 7 7-16 16-7Z" fill="#c8755d" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+              <path d="m61 38-7 16-16 7 7-16 16-7Z" fill="#c64250" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
               <circle cx="50" cy="50" r="3" fill="#f6f3eb" stroke="currentColor" strokeWidth="1" />
             </svg>
           </div>
-          <div className="hero-stamp">TECH<br />RESEARCH<br />PANEL</div>
+          <div className="hero-stamp">TECH<br />BRANDS<br />+ PC GAME</div>
         </div>
       </section>
 
-      <div className="ticker" aria-label="The Panel of Experts approach">
+      <div className="ticker" aria-label="The two parts of the app">
         <div className="ticker-inner">
-          <span className="ticker-label">Company research, organized</span>
-          <span className="ticker-stat">Companies <small>you compare</small></span>
-          <span className="ticker-stat">Questions <small>you shape</small></span>
-          <span className="ticker-stat">Notes <small>you can return to</small></span>
+          <span className="ticker-label">Two things to explore</span>
+          <span className="ticker-stat">Companies <small>featured brands</small></span>
+          <span className="ticker-stat">PC shop <small>buy and build</small></span>
+          <span className="ticker-stat">Marketplace <small>sell your builds</small></span>
         </div>
       </div>
 
-      <section className="section how-section" id="how-it-works" aria-labelledby="how-title">
+      <section className="section how-section" id="companies" aria-labelledby="how-title">
         <div className="section-heading">
           <div>
-            <div className="eyebrow">A research space for tech decisions</div>
-            <h2 id="how-title">Keep the brands you compare in view.</h2>
+            <div className="eyebrow">The company panel</div>
+            <h2 id="how-title">Meet the companies behind your PC.</h2>
           </div>
-          <p>Build a personal panel of technology companies, organize what you learn, and keep your comparisons easy to revisit.</p>
+          <p>A curated shortlist of the companies behind computer hardware, gaming systems, and PC parts.</p>
         </div>
         <div className="steps">
           <article className="step">
-            <span className="step-number">01 / BUILD YOUR PANEL</span>
+            <span className="step-number">01 / COMPANY PANEL</span>
             <Building2 className="step-icon" aria-hidden="true" />
-            <h3>Pick your companies</h3>
-            <p>Track brands you’re researching, from ROG (ASUS) and NVIDIA to MSI and others. Your panel is personal to you.</p>
+            <h3>Leading PC brands</h3>
+            <p>See companies including ROG by ASUS, NVIDIA, AMD, Intel, MSI, Corsair, and more.</p>
           </article>
           <article className="step">
-            <span className="step-number">02 / ASK WITH INTENTION</span>
-            <Search className="step-icon" aria-hidden="true" />
-            <h3>Save a research question</h3>
-            <p>Frame what you want to compare. Your questions stay in your workspace; nothing is sent to the companies.</p>
+            <span className="step-number">02 / PC SHOP GAME</span>
+            <Cpu className="step-icon" aria-hidden="true" />
+            <h3>Choose compatible parts</h3>
+            <p>Match sockets, memory, case clearance, cooling, and power before assembling a computer.</p>
           </article>
           <article className="step">
-            <span className="step-number">03 / KEEP YOUR RESEARCH</span>
-            <BookOpen className="step-icon" aria-hidden="true" />
-            <h3>Record what you find</h3>
-            <p>Add your own research notes and source details so useful comparisons are easy to find again.</p>
+            <span className="step-number">03 / BUY · BUILD · SELL</span>
+            <Gamepad2 className="step-icon" aria-hidden="true" />
+            <h3>Run your PC shop</h3>
+            <p>Start with $10,000, review the sale offer and fees, then decide whether to sell.</p>
           </article>
         </div>
       </section>
 
-      <section className="conversation-section" id="point-of-view" aria-labelledby="conversation-title">
+      <section className="conversation-section" id="game" aria-labelledby="conversation-title">
         <div className="conversation-inner">
           <div className="conversation-copy">
-            <div className="eyebrow">Independent by design</div>
-            <h2 id="conversation-title">Your research,<br />not a brand’s <em>pitch.</em></h2>
-            <p>Keep company profiles, product questions, comparisons, and your own notes in one private workspace. No company is connected to, answers questions for, or endorses this service.</p>
-            <div className="conversation-rule"><span /> Independent research, in your own words.</div>
+            <div className="eyebrow">PC builder game</div>
+            <h2 id="conversation-title">Build it right.<br />Sell it <em>smart.</em></h2>
+            <p>Begin with $10,000. Buy parts, check real compatibility rules, assemble your PC, and review a resale offer before you sell.</p>
+            <div className="conversation-rule"><span /> Your workshop starts with $10,000.</div>
           </div>
-          <article className="conversation-card" aria-label="Example technology companies in a personal research panel">
-            <div className="conversation-card-top"><span>YOUR TECH PANEL</span><span className="card-mark">03</span></div>
-            <p className="sample-question">“Which graphics card fits my next PC build?”</p>
-            <div className="card-divider"><span>COMPANIES TO RESEARCH</span><span className="divider-line" /></div>
-            <div className="perspective-row"><span className="perspective-icon"><Laptop size={15} /></span><span><strong>ROG by ASUS</strong><small>Gaming PCs and hardware</small></span><ArrowRight size={15} /></div>
-            <div className="perspective-row"><span className="perspective-icon second"><Cpu size={15} /></span><span><strong>NVIDIA</strong><small>Graphics and computing</small></span><ArrowRight size={15} /></div>
-            <div className="perspective-row"><span className="perspective-icon"><Gamepad2 size={15} /></span><span><strong>MSI</strong><small>Gaming systems and hardware</small></span><ArrowRight size={15} /></div>
-            <div className="record-note"><Search size={14} /><span>Your notes and comparisons stay yours</span></div>
+          <article className="conversation-card" aria-label="PC shop simulator overview">
+            <div className="conversation-card-top"><span>PC SHOP / DAY 01</span><span className="card-mark">$</span></div>
+            <p className="sample-question">“Can this build pass the fit and power checks?”</p>
+            <div className="card-divider"><span>ASSEMBLY CHECKS</span><span className="divider-line" /></div>
+            <div className="perspective-row"><span className="perspective-icon"><Cpu size={15} /></span><span><strong>CPU + motherboard</strong><small>Socket match required</small></span><ArrowRight size={15} /></div>
+            <div className="perspective-row"><span className="perspective-icon second"><Laptop size={15} /></span><span><strong>GPU + case</strong><small>Length clearance required</small></span><ArrowRight size={15} /></div>
+            <div className="perspective-row"><span className="perspective-icon"><Gamepad2 size={15} /></span><span><strong>PSU + full system</strong><small>25% power headroom</small></span><ArrowRight size={15} /></div>
+            <div className="record-note"><Cpu size={14} /><span>Assemble only when everything fits</span></div>
           </article>
         </div>
       </section>
@@ -194,11 +194,11 @@ function LandingPage() {
       <section className="manifesto">
         <div className="manifesto-inner">
           <div>
-            <div className="eyebrow">Room for better decisions</div>
-            <h2>Good tech choices need context.<br /><em>Keep yours close.</em></h2>
+            <div className="eyebrow">Your PC shop</div>
+            <h2>Start with $10,000.<br /><em>Build for the market.</em></h2>
           </div>
           <div className="manifesto-copy">
-            <p>Compare the details that matter to you. Keep company information, open questions, and your own research together as you decide what fits.</p>
+            <p>Choose parts that work together, track your costs, and see the net offer after marketplace fees.</p>
             <Link href="/sign-up" className="button-primary" data-testid="link-create-account-manifesto">
               Create your account <ArrowRight size={16} />
             </Link>
@@ -208,31 +208,31 @@ function LandingPage() {
 
       <section className="section values-section" aria-labelledby="values-title">
         <div className="values-intro">
-          <div className="eyebrow">A considered point of view</div>
-          <h2 id="values-title">The value is in the research—and the context.</h2>
-          <p>A private place to compare technology companies, save questions, and keep what you find.</p>
+          <div className="eyebrow">Two parts of the app</div>
+          <h2 id="values-title">The companies. The build. Nothing extra.</h2>
+          <p>Browse a curated panel of PC brands or open the PC-building shop game.</p>
         </div>
         <div className="value-list">
           <article className="value-item">
             <span className="value-index">A</span>
-            <div><h3>Your panel is yours</h3><p>Choose the technology companies you want to research, from ROG (ASUS) to the brands on your shortlist.</p></div>
+            <div><h3>Featured companies</h3><p>See key computer and gaming brands including ASUS ROG, NVIDIA, MSI, AMD, and Intel.</p></div>
           </article>
           <article className="value-item">
             <span className="value-index">B</span>
-            <div><h3>Independent research</h3><p>This app is not affiliated with the companies you track. Research and notes are added by you.</p></div>
+            <div><h3>Real compatibility checks</h3><p>Match sockets, RAM standards, GPU size, cooler support, and power headroom.</p></div>
           </article>
           <article className="value-item">
             <span className="value-index">C</span>
-            <div><h3>Keep the context</h3><p>Keep your questions and research notes together, so useful details are easy to find later.</p></div>
+            <div><h3>Transparent resale offers</h3><p>See market value, buyer demand, marketplace fees, and projected profit or loss.</p></div>
           </article>
         </div>
       </section>
 
       <section className="closing-cta" aria-labelledby="closing-title">
         <div className="closing-ornament" aria-hidden="true"><span /><span /><span /></div>
-        <div className="eyebrow">Start with a company</div>
-        <h2 id="closing-title">A clearer view of tech<br /><em>starts with a question.</em></h2>
-        <p>Build your panel and keep your research in one private place.</p>
+        <div className="eyebrow">Open your PC workshop</div>
+        <h2 id="closing-title">Pick a brand.<br /><em>Build a PC.</em></h2>
+        <p>Explore the company panel and start your PC shop game.</p>
         <div className="hero-actions">
           <Link href="/sign-up" className="button-primary" data-testid="link-create-account-bottom">Create account <ArrowRight size={16} /></Link>
           <Link href="/sign-in" className="button-outline" data-testid="link-sign-in-bottom">Member sign in</Link>
@@ -242,7 +242,7 @@ function LandingPage() {
       <footer className="footer">
         <div className="footer-inner">
           <Brand />
-          <span className="footer-note">A private place for tech research.</span>
+          <span className="footer-note">A curated tech company panel and PC-building game.</span>
           <Link href="/sign-in" className="nav-signin" data-testid="link-footer-sign-in">Member sign in</Link>
         </div>
       </footer>
@@ -266,11 +266,11 @@ function AuthPage({ mode }: { mode: 'sign-in' | 'sign-up' }) {
       <aside className="auth-aside">
         <Brand />
         <div className="auth-aside-copy">
-          <div className="eyebrow">Your private tech research space</div>
-          <h1>{signingUp ? <>A clearer view<br />starts with a <em>question.</em></> : <>Welcome back to<br /><em>your panel.</em></>}</h1>
-          <p>{signingUp ? 'Track technology companies, save product questions, and keep your own comparisons together.' : 'Your company panel, research questions, and notes are ready when you are.'}</p>
+          <div className="eyebrow">Your tech panel and PC game</div>
+          <h1>{signingUp ? <>Meet the brands.<br />Build your <em>shop.</em></> : <>Welcome back to<br /><em>your panel.</em></>}</h1>
+          <p>{signingUp ? 'Browse leading computer companies and run a PC-building shop simulator.' : 'Your company panel and PC-building game are ready.'}</p>
         </div>
-        <div className="auth-assurance"><LockKeyhole size={13} /> Private workspace. Independent research.</div>
+        <div className="auth-assurance"><LockKeyhole size={13} /> Company panel. PC-building game.</div>
       </aside>
       <section className="auth-main">
         <Brand mobile />
@@ -285,7 +285,7 @@ function AuthPage({ mode }: { mode: 'sign-in' | 'sign-up' }) {
         ) : (
           <SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} />
         )}
-        <div className="auth-footer-note"><Sparkles size={12} /> Your research stays in your hands.</div>
+        <div className="auth-footer-note"><Sparkles size={12} /> Choose a brand or build a PC.</div>
       </section>
     </main>
   );
@@ -310,8 +310,8 @@ function ClerkRoutes() {
       signInUrl={`${basePath}/sign-in`}
       signUpUrl={`${basePath}/sign-up`}
       localization={{
-        signIn: { start: { title: 'Welcome back', subtitle: 'Open your technology research panel.' } },
-        signUp: { start: { title: 'Build your tech panel', subtitle: 'Keep your company research in one place.' } },
+        signIn: { start: { title: 'Welcome back', subtitle: 'Open the company panel or PC-building game.' } },
+        signUp: { start: { title: 'Build your tech panel', subtitle: 'Browse leading PC companies and start your shop.' } },
       }}
       routerPush={(to) => setLocation(stripBase(to))}
       routerReplace={(to) => setLocation(stripBase(to), { replace: true })}
@@ -321,11 +321,7 @@ function ClerkRoutes() {
         <Route path="/sign-in/*?" component={() => <AuthPage mode="sign-in" />} />
         <Route path="/sign-up/*?" component={() => <AuthPage mode="sign-up" />} />
         <Route path="/dashboard" component={ProtectedMemberPage} />
-        <Route path="/ask" component={ProtectedMemberPage} />
-        <Route path="/questions" component={ProtectedMemberPage} />
-        <Route path="/questions/:id" component={ProtectedMemberPage} />
-        <Route path="/experts" component={ProtectedMemberPage} />
-        <Route path="/experts/:id" component={ProtectedMemberPage} />
+        <Route path="/simulator" component={ProtectedMemberPage} />
         <Route><Redirect to="/" /></Route>
       </Switch>
     </ClerkProvider>

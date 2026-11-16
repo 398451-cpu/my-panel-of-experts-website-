@@ -1,2 +1,2 @@
 - [Orval runtime](orval-runtime.md) — This workspace’s API generator needs Node 24; Node 20 fails because `Map.groupBy` is unavailable.
-- [Company research panel](company-research-panel.md) — Panel entries are tech companies; the app organizes user-entered research and does not contact or represent those companies.
+- [Company panel and PC-building game](company-panel-and-game.md) — The app has two main areas: a curated PC-company panel and a PC-building buy/build/sell simulator.
