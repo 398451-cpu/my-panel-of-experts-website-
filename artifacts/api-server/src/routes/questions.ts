@@ -27,7 +27,7 @@ const router: IRouter = Router();
 function userIdOrRespond(req: Request, res: Response): string | null {
   const userId = getAuth(req).userId;
   if (!userId) {
-    res.status(401).json({ error: "Sign in to view your panel." });
+    res.status(401).json({ error: "Sign in to view your company panel." });
     return null;
   }
   return userId;
@@ -117,7 +117,7 @@ router.post("/questions", async (req, res): Promise<void> => {
       ))
       .limit(1);
     if (!expert) {
-      res.status(404).json({ error: "Expert not found." });
+      res.status(404).json({ error: "Company not found." });
       return;
     }
     expertName = expert.name;
@@ -218,12 +218,12 @@ router.post("/questions/:id/answers", async (req, res): Promise<void> => {
     ))
     .limit(1);
   if (!expert) {
-    res.status(404).json({ error: "Expert not found." });
+    res.status(404).json({ error: "Company not found." });
     return;
   }
 
   if (question.expertId !== null && question.expertId !== expert.id) {
-    res.status(400).json({ error: "This question is assigned to a different expert." });
+    res.status(400).json({ error: "This question is assigned to a different company." });
     return;
   }
 

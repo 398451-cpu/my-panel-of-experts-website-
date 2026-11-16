@@ -19,7 +19,7 @@ const router: IRouter = Router();
 function userIdOrRespond(req: Request, res: Response): string | null {
   const userId = getAuth(req).userId;
   if (!userId) {
-    res.status(401).json({ error: "Sign in to manage your panel." });
+    res.status(401).json({ error: "Sign in to manage your company panel." });
     return null;
   }
   return userId;
@@ -76,7 +76,7 @@ router.get("/experts/:id", async (req, res): Promise<void> => {
     .limit(1);
 
   if (!expert) {
-    res.status(404).json({ error: "Expert not found." });
+    res.status(404).json({ error: "Company not found." });
     return;
   }
   res.json(GetExpertResponse.parse(expert));
@@ -107,7 +107,7 @@ router.patch("/experts/:id", async (req, res): Promise<void> => {
     .returning();
 
   if (!expert) {
-    res.status(404).json({ error: "Expert not found." });
+    res.status(404).json({ error: "Company not found." });
     return;
   }
   res.json(UpdateExpertResponse.parse(expert));
@@ -133,7 +133,7 @@ router.delete("/experts/:id", async (req, res): Promise<void> => {
     .returning({ id: expertsTable.id });
 
   if (!expert) {
-    res.status(404).json({ error: "Expert not found." });
+    res.status(404).json({ error: "Company not found." });
     return;
   }
   res.sendStatus(204);

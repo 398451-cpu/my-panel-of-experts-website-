@@ -11,7 +11,7 @@ const router: IRouter = Router();
 router.get("/search", async (req, res): Promise<void> => {
   const ownerId = getAuth(req).userId;
   if (!ownerId) {
-    res.status(401).json({ error: "Sign in to search your panel." });
+    res.status(401).json({ error: "Sign in to search your research panel." });
     return;
   }
 

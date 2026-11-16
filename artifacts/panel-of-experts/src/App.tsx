@@ -1,7 +1,7 @@
 import { ClerkProvider, SignIn, SignUp, Show } from '@clerk/react';
 import { publishableKeyFromHost } from '@clerk/react/internal';
 import { shadcn } from '@clerk/themes';
-import { ArrowRight, BookOpen, LockKeyhole, MessageCircle, MessagesSquare, Search, Sparkles, UsersRound } from 'lucide-react';
+import { ArrowRight, BookOpen, Building2, Cpu, Gamepad2, Laptop, LockKeyhole, Search, Sparkles } from 'lucide-react';
 import { Link, Redirect, Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 import { MemberApp } from './components/member-app';
 
@@ -78,7 +78,7 @@ function Brand({ mobile = false }: { mobile?: boolean }) {
       <img src={`${basePath}/logo.svg`} alt="" />
       <span>
         <span className="brand-name">Panel of Experts</span>
-        <span className="brand-caption">A little perspective goes far</span>
+        <span className="brand-caption">Tech, seen more clearly</span>
       </span>
     </Link>
   );
@@ -91,16 +91,16 @@ function LandingPage() {
         <Brand />
         <div className="nav-links">
           <a href="#how-it-works">How it works</a>
-          <a href="#point-of-view">Our point of view</a>
+          <a href="#point-of-view">Our approach</a>
           <Link href="/sign-in" className="nav-signin" data-testid="link-sign-in-nav">Member sign in</Link>
         </div>
       </nav>
 
       <section className="hero">
         <div className="hero-copy-block">
-          <div className="eyebrow">A members-only home for thoughtful guidance</div>
-          <h1>A little<br />perspective goes<br /><em>a long way.</em></h1>
-          <p className="hero-copy">A private place to save advice from people you trust. Build your own panel, organize your questions, and keep real conversations easy to find.</p>
+          <div className="eyebrow">A private research desk for technology brands</div>
+          <h1>A better view<br />of the tech<br /><em>you choose.</em></h1>
+          <p className="hero-copy">Build a private panel of technology companies like ROG (ASUS), NVIDIA, and MSI. Keep questions, comparisons, and your own research together in one place.</p>
           <div className="hero-actions">
             <Link href="/sign-up" className="button-primary" data-testid="link-create-account">
               Create account <ArrowRight size={16} />
@@ -116,9 +116,9 @@ function LandingPage() {
           <div className="orbit-dot dot-a" />
           <div className="orbit-dot dot-b" />
           <div className="orbit-dot dot-c" />
-          <div className="orbit-tag tag-top"><strong>Your panel</strong><span>People you trust</span></div>
-          <div className="orbit-tag tag-right"><strong>A good question</strong><span>One voice or many</span></div>
-          <div className="orbit-tag tag-bottom"><strong>Your own record</strong><span>Perspectives, kept</span></div>
+          <div className="orbit-tag tag-top"><strong>Your tech panel</strong><span>Brands you compare</span></div>
+          <div className="orbit-tag tag-right"><strong>A clear question</strong><span>Research, not contact</span></div>
+          <div className="orbit-tag tag-bottom"><strong>Your own record</strong><span>Notes you keep</span></div>
           <div className="art-center">
             <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
               <circle cx="50" cy="50" r="34" stroke="currentColor" strokeWidth="1.5" />
@@ -128,45 +128,45 @@ function LandingPage() {
               <circle cx="50" cy="50" r="3" fill="#f6f3eb" stroke="currentColor" strokeWidth="1" />
             </svg>
           </div>
-          <div className="hero-stamp">PANEL<br />OF<br />EXPERTS</div>
+          <div className="hero-stamp">TECH<br />RESEARCH<br />PANEL</div>
         </div>
       </section>
 
       <div className="ticker" aria-label="The Panel of Experts approach">
         <div className="ticker-inner">
-          <span className="ticker-label">A better way to think things through</span>
-          <span className="ticker-stat">People <small>you choose</small></span>
-          <span className="ticker-stat">Questions <small>worth asking</small></span>
-          <span className="ticker-stat">Perspectives <small>you can return to</small></span>
+          <span className="ticker-label">Company research, organized</span>
+          <span className="ticker-stat">Companies <small>you compare</small></span>
+          <span className="ticker-stat">Questions <small>you shape</small></span>
+          <span className="ticker-stat">Notes <small>you can return to</small></span>
         </div>
       </div>
 
       <section className="section how-section" id="how-it-works" aria-labelledby="how-title">
         <div className="section-heading">
           <div>
-            <div className="eyebrow">A small space for big questions</div>
-            <h2 id="how-title">Bring the right people<br />into the conversation.</h2>
+            <div className="eyebrow">A research space for tech decisions</div>
+            <h2 id="how-title">Keep the brands you compare in view.</h2>
           </div>
-          <p>Some decisions need more than a quick search. Organize questions for your personal panel, add the advice you gather, and keep those perspectives close.</p>
+          <p>Build a personal panel of technology companies, organize what you learn, and keep your comparisons easy to revisit.</p>
         </div>
         <div className="steps">
           <article className="step">
-            <span className="step-number">01 / MAKE IT YOURS</span>
-            <UsersRound className="step-icon" aria-hidden="true" />
-            <h3>Choose your panel</h3>
-            <p>Bring together specialists whose experience fits the questions you are working through. Your panel is personal to you.</p>
+            <span className="step-number">01 / BUILD YOUR PANEL</span>
+            <Building2 className="step-icon" aria-hidden="true" />
+            <h3>Pick your companies</h3>
+            <p>Track brands you’re researching, from ROG (ASUS) and NVIDIA to MSI and others. Your panel is personal to you.</p>
           </article>
           <article className="step">
             <span className="step-number">02 / ASK WITH INTENTION</span>
-            <MessageCircle className="step-icon" aria-hidden="true" />
-            <h3>Ask one—or everyone</h3>
-            <p>Save a question for one expert or your whole panel. Add the perspectives you gather to the thread and keep them together.</p>
+            <Search className="step-icon" aria-hidden="true" />
+            <h3>Save a research question</h3>
+            <p>Frame what you want to compare. Your questions stay in your workspace; nothing is sent to the companies.</p>
           </article>
           <article className="step">
-            <span className="step-number">03 / KEEP THE THREAD</span>
+            <span className="step-number">03 / KEEP YOUR RESEARCH</span>
             <BookOpen className="step-icon" aria-hidden="true" />
-            <h3>Keep what you learn</h3>
-            <p>Record the perspectives you receive and search them later. The useful advice you have gathered stays yours to revisit.</p>
+            <h3>Record what you find</h3>
+            <p>Add your own research notes and source details so useful comparisons are easy to find again.</p>
           </article>
         </div>
       </section>
@@ -174,18 +174,19 @@ function LandingPage() {
       <section className="conversation-section" id="point-of-view" aria-labelledby="conversation-title">
         <div className="conversation-inner">
           <div className="conversation-copy">
-            <div className="eyebrow">Not another answer machine</div>
-            <h2 id="conversation-title">Advice should come<br />from <em>people.</em></h2>
-            <p>Panel of Experts is a place to organize real human guidance—not a machine that writes answers for you. You choose who belongs on your panel, what to ask, and which perspectives to keep.</p>
-            <div className="conversation-rule"><span /> Thoughtful counsel, in your own words.</div>
+            <div className="eyebrow">Independent by design</div>
+            <h2 id="conversation-title">Your research,<br />not a brand’s <em>pitch.</em></h2>
+            <p>Keep company profiles, product questions, comparisons, and your own notes in one private workspace. No company is connected to, answers questions for, or endorses this service.</p>
+            <div className="conversation-rule"><span /> Independent research, in your own words.</div>
           </div>
-          <article className="conversation-card" aria-label="An example question with collected perspectives">
-            <div className="conversation-card-top"><span>THE QUESTION</span><span className="card-mark">01</span></div>
-            <p className="sample-question">“What should I consider before making a change?”</p>
-            <div className="card-divider"><span>YOUR PANEL'S PERSPECTIVES</span><span className="divider-line" /></div>
-            <div className="perspective-row"><span className="perspective-icon"><MessageCircle size={15} /></span><span><strong>One expert</strong><small>A focused point of view</small></span><ArrowRight size={15} /></div>
-            <div className="perspective-row"><span className="perspective-icon second"><MessagesSquare size={15} /></span><span><strong>The whole panel</strong><small>More than one way to see it</small></span><ArrowRight size={15} /></div>
-            <div className="record-note"><Search size={14} /><span>Saved perspectives, ready to find again</span></div>
+          <article className="conversation-card" aria-label="Example technology companies in a personal research panel">
+            <div className="conversation-card-top"><span>YOUR TECH PANEL</span><span className="card-mark">03</span></div>
+            <p className="sample-question">“Which graphics card fits my next PC build?”</p>
+            <div className="card-divider"><span>COMPANIES TO RESEARCH</span><span className="divider-line" /></div>
+            <div className="perspective-row"><span className="perspective-icon"><Laptop size={15} /></span><span><strong>ROG by ASUS</strong><small>Gaming PCs and hardware</small></span><ArrowRight size={15} /></div>
+            <div className="perspective-row"><span className="perspective-icon second"><Cpu size={15} /></span><span><strong>NVIDIA</strong><small>Graphics and computing</small></span><ArrowRight size={15} /></div>
+            <div className="perspective-row"><span className="perspective-icon"><Gamepad2 size={15} /></span><span><strong>MSI</strong><small>Gaming systems and hardware</small></span><ArrowRight size={15} /></div>
+            <div className="record-note"><Search size={14} /><span>Your notes and comparisons stay yours</span></div>
           </article>
         </div>
       </section>
@@ -193,11 +194,11 @@ function LandingPage() {
       <section className="manifesto">
         <div className="manifesto-inner">
           <div>
-            <div className="eyebrow">Room for better judgment</div>
-            <h2>Not every question needs a quick answer.<br /><em>Some deserve a conversation.</em></h2>
+            <div className="eyebrow">Room for better decisions</div>
+            <h2>Good tech choices need context.<br /><em>Keep yours close.</em></h2>
           </div>
           <div className="manifesto-copy">
-            <p>When the stakes are personal, a thoughtful perspective can help you see what you were missing. Make a little room for that kind of conversation.</p>
+            <p>Compare the details that matter to you. Keep company information, open questions, and your own research together as you decide what fits.</p>
             <Link href="/sign-up" className="button-primary" data-testid="link-create-account-manifesto">
               Create your account <ArrowRight size={16} />
             </Link>
@@ -208,30 +209,30 @@ function LandingPage() {
       <section className="section values-section" aria-labelledby="values-title">
         <div className="values-intro">
           <div className="eyebrow">A considered point of view</div>
-          <h2 id="values-title">The value is in the people—and the perspective.</h2>
-          <p>A private place to ask, listen, and remember. Nothing more complicated than that.</p>
+          <h2 id="values-title">The value is in the research—and the context.</h2>
+          <p>A private place to compare technology companies, save questions, and keep what you find.</p>
         </div>
         <div className="value-list">
           <article className="value-item">
             <span className="value-index">A</span>
-            <div><h3>Your panel is yours</h3><p>You decide which specialists to bring into your personal space and when to ask for their guidance.</p></div>
+            <div><h3>Your panel is yours</h3><p>Choose the technology companies you want to research, from ROG (ASUS) to the brands on your shortlist.</p></div>
           </article>
           <article className="value-item">
             <span className="value-index">B</span>
-            <div><h3>Human answers, always</h3><p>When you speak with an expert, record the guidance they share. Answers are not generated by AI.</p></div>
+            <div><h3>Independent research</h3><p>This app is not affiliated with the companies you track. Research and notes are added by you.</p></div>
           </article>
           <article className="value-item">
             <span className="value-index">C</span>
-            <div><h3>Keep the context</h3><p>Record perspectives and make them searchable, so useful conversations do not disappear into the past.</p></div>
+            <div><h3>Keep the context</h3><p>Keep your questions and research notes together, so useful details are easy to find later.</p></div>
           </article>
         </div>
       </section>
 
       <section className="closing-cta" aria-labelledby="closing-title">
         <div className="closing-ornament" aria-hidden="true"><span /><span /><span /></div>
-        <div className="eyebrow">Start with a question</div>
-        <h2 id="closing-title">A little perspective<br /><em>goes a long way.</em></h2>
-        <p>Your next thoughtful question can start here.</p>
+        <div className="eyebrow">Start with a company</div>
+        <h2 id="closing-title">A clearer view of tech<br /><em>starts with a question.</em></h2>
+        <p>Build your panel and keep your research in one private place.</p>
         <div className="hero-actions">
           <Link href="/sign-up" className="button-primary" data-testid="link-create-account-bottom">Create account <ArrowRight size={16} /></Link>
           <Link href="/sign-in" className="button-outline" data-testid="link-sign-in-bottom">Member sign in</Link>
@@ -241,7 +242,7 @@ function LandingPage() {
       <footer className="footer">
         <div className="footer-inner">
           <Brand />
-          <span className="footer-note">A private place for thoughtful guidance.</span>
+          <span className="footer-note">A private place for tech research.</span>
           <Link href="/sign-in" className="nav-signin" data-testid="link-footer-sign-in">Member sign in</Link>
         </div>
       </footer>
@@ -265,11 +266,11 @@ function AuthPage({ mode }: { mode: 'sign-in' | 'sign-up' }) {
       <aside className="auth-aside">
         <Brand />
         <div className="auth-aside-copy">
-          <div className="eyebrow">A little perspective goes far</div>
-          <h1>{signingUp ? <>Good counsel starts<br />with a <em>conversation.</em></> : <>Good to have you<br /><em>back.</em></>}</h1>
-          <p>{signingUp ? 'Join a thoughtful community of people who share what they know—and make room for what you know, too.' : 'Your circle of thoughtful people is here when you need a fresh perspective.'}</p>
+          <div className="eyebrow">Your private tech research space</div>
+          <h1>{signingUp ? <>A clearer view<br />starts with a <em>question.</em></> : <>Welcome back to<br /><em>your panel.</em></>}</h1>
+          <p>{signingUp ? 'Track technology companies, save product questions, and keep your own comparisons together.' : 'Your company panel, research questions, and notes are ready when you are.'}</p>
         </div>
-        <div className="auth-assurance"><LockKeyhole size={13} /> Private conversations. Considered advice.</div>
+        <div className="auth-assurance"><LockKeyhole size={13} /> Private workspace. Independent research.</div>
       </aside>
       <section className="auth-main">
         <Brand mobile />
@@ -284,7 +285,7 @@ function AuthPage({ mode }: { mode: 'sign-in' | 'sign-up' }) {
         ) : (
           <SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} />
         )}
-        <div className="auth-footer-note"><Sparkles size={12} /> A considered community, built on trust.</div>
+        <div className="auth-footer-note"><Sparkles size={12} /> Your research stays in your hands.</div>
       </section>
     </main>
   );
@@ -309,8 +310,8 @@ function ClerkRoutes() {
       signInUrl={`${basePath}/sign-in`}
       signUpUrl={`${basePath}/sign-up`}
       localization={{
-        signIn: { start: { title: 'Welcome back', subtitle: 'Sign in for a thoughtful perspective.' } },
-        signUp: { start: { title: 'Join the panel', subtitle: 'Make room for a better conversation.' } },
+        signIn: { start: { title: 'Welcome back', subtitle: 'Open your technology research panel.' } },
+        signUp: { start: { title: 'Build your tech panel', subtitle: 'Keep your company research in one place.' } },
       }}
       routerPush={(to) => setLocation(stripBase(to))}
       routerReplace={(to) => setLocation(stripBase(to), { replace: true })}
