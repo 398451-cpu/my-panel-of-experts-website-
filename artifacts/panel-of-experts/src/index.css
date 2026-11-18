@@ -406,6 +406,118 @@
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
+/* Interactive assembly bench — tactile blush enamel, oxblood labels, workshop geometry. */
+.pc-assembly-view {
+  --pc-ink: #4b1522; --pc-red: #b83249; --pc-muted: #8d6c70; --pc-line: #e4cfca;
+  margin: 30px 0; padding: clamp(17px, 2.2vw, 28px); border: 1px solid var(--pc-line);
+  background: #fbf5f2; color: var(--pc-ink); box-shadow: 6px 7px 0 rgba(99, 38, 51, .055);
+  font-family: 'DM Sans', sans-serif;
+}
+.pc-assembly-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.pc-assembly-kicker, .pc-rail-top, .pc-next-label, .pc-fit-row small, .pc-stage-caption, .pc-bench-tip b, .pc-assembly-live-status {
+  font-family: 'DM Mono', monospace; letter-spacing: .1em; text-transform: uppercase;
+}
+.pc-assembly-kicker { color: #a1626a; font-size: 9px; }
+.pc-assembly-heading h2 { margin: 7px 0 0; font: 500 clamp(25px, 3vw, 34px)/1 'Playfair Display', serif; letter-spacing: -.045em; }
+.pc-assembly-orbit-note { display: flex; align-items: center; gap: 8px; color: #94777a; font: 9px 'DM Mono', monospace; letter-spacing: .04em; }
+.pc-orbit-glyph { display: inline-grid; width: 25px; height: 25px; place-items: center; border: 1px solid #dfc7c4; border-radius: 50%; color: var(--pc-red); font-size: 17px; }
+.pc-assembly-body { display: grid; grid-template-columns: minmax(0, 1fr) 275px; gap: 18px; align-items: stretch; }
+.pc-assembly-stage { position: relative; height: clamp(390px, 43vw, 548px); min-width: 0; overflow: hidden; border: 1px solid #dfcbc5; background: #f2e5e1; }
+.pc-assembly-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.pc-assembly-loading { min-height: 105px; display: grid; place-items: center; color: #8a6f72; font: 10px 'DM Mono', monospace; }
+.pc-stage-caption { position: absolute; z-index: 2; right: 12px; bottom: 10px; left: 12px; display: flex; justify-content: space-between; gap: 10px; color: #8b6b6d; font-size: 8px; pointer-events: none; }
+.pc-assembly-rail { display: flex; min-width: 0; flex-direction: column; border: 1px solid #e5d4d0; background: #fff9f6; }
+.pc-rail-top { display: flex; justify-content: space-between; gap: 8px; padding: 13px 14px; border-bottom: 1px solid #eadbd7; color: #a16d73; font-size: 8px; }
+.pc-next-part { min-height: 218px; padding: 14px; border-bottom: 1px solid #eadbd7; }
+.pc-next-art { float: right; width: 87px; height: 68px; margin: 0 0 4px 8px; display: grid; place-items: center; background: #f3e7e2; }
+.pc-part-artwork { display: block; width: 100%; height: 100%; }
+.pc-next-label { display: block; margin: 2px 0 6px; color: #aa747a; font-size: 8px; }
+.pc-next-part > strong { display: block; max-width: 100%; color: var(--pc-ink); font: 500 17px/1.18 'Playfair Display', serif; }
+.pc-next-part > small { display: block; margin-top: 5px; color: #96787b; font-size: 9px; line-height: 1.45; }
+.pc-next-part > p { clear: both; margin: 11px 0 12px; color: #8a6f72; font-size: 10px; line-height: 1.55; }
+.pc-install-button, .pc-assembly-fallback button {
+  width: 100%; min-height: 39px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 0 12px; border: 1px solid var(--pc-ink); background: var(--pc-ink); color: #fff6f1;
+  font: 600 10px 'DM Mono', monospace; letter-spacing: .025em; cursor: pointer; transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+.pc-install-button:hover:not(:disabled), .pc-assembly-fallback button:hover { background: #76263a; transform: translateY(-1px); }
+.pc-install-button:disabled { opacity: .52; cursor: not-allowed; }
+.pc-install-button span { font-size: 16px; }
+.pc-fit-list { padding: 5px 14px 7px; }
+.pc-fit-row { min-height: 31px; display: grid; grid-template-columns: 15px 1fr auto; align-items: center; gap: 7px; border-bottom: 1px solid #f0e4e0; color: #876c70; font-size: 10px; }
+.pc-fit-row:last-child { border-bottom: 0; }
+.pc-fit-dot { width: 12px; height: 12px; display: grid; place-items: center; border: 1px solid #d9c2bf; border-radius: 50%; color: #fff; font-size: 8px; line-height: 1; }
+.pc-fit-row small { color: #b19a99; font-size: 7px; }
+.pc-fit-row.is-installed { color: #5d5a4f; }
+.pc-fit-row.is-installed .pc-fit-dot { border-color: #66816b; background: #66816b; }
+.pc-fit-row.is-installed small { color: #62806a; }
+.pc-fit-row.is-next { color: var(--pc-ink); font-weight: 700; }
+.pc-fit-row.is-next .pc-fit-dot { border: 0; background: #c13a4e; color: white; font-size: 15px; }
+.pc-fit-row.is-next small { color: #ae3348; }
+.pc-fastener-tool { padding: 12px 14px; border-bottom: 1px solid #eadbd7; background: #f8eeea; }
+.pc-fastener-copy { display: grid; gap: 4px; margin-bottom: 9px; }
+.pc-fastener-copy > span { color: #a36e73; font: 8px 'DM Mono', monospace; letter-spacing: .1em; }
+.pc-fastener-copy > strong { color: #57202a; font: 9px 'DM Mono', monospace; letter-spacing: .045em; }
+.pc-fastener-copy > small { min-height: 27px; color: #94777a; font-size: 9px; line-height: 1.5; }
+.pc-screwdriver-button { width: 100%; min-height: 34px; display: flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid #cbb2ad; background: #fffaf7; color: #6f3942; font: 9px 'DM Mono', monospace; cursor: pointer; transition: background .16s ease, color .16s ease, border-color .16s ease; }
+.pc-screwdriver-button:hover { border-color: #8f2c3e; color: #8f2c3e; }
+.pc-screwdriver-button.is-active { border-color: #6d1c2d; background: #6d1c2d; color: #fff7f1; }
+.pc-fastener-actions { display: grid; gap: 6px; margin-top: 9px; }
+.pc-fastener-actions > span { color: #a36e73; font: 7px 'DM Mono', monospace; letter-spacing: .08em; }
+.pc-fastener-actions > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.pc-fastener-actions button { width: 28px; height: 26px; border: 1px solid #cbb2ad; border-radius: 2px; background: #fffaf7; color: #6f3942; font: 9px 'DM Mono', monospace; cursor: pointer; }
+.pc-fastener-actions button:hover:not(:disabled) { border-color: #8f2c3e; background: #f3e3df; }
+.pc-fastener-actions button:disabled { opacity: .45; cursor: not-allowed; }
+.pc-bench-tip { margin: auto 14px 13px; padding: 10px 0 0; border-top: 1px solid #eadbd7; color: #9a7d80; font-size: 9px; line-height: 1.55; }
+.pc-bench-tip b { display: block; margin-bottom: 3px; color: #a36770; font-size: 8px; font-weight: 500; }
+.pc-assembly-live-status { margin-top: 11px; color: #9c7478; font-size: 8px; }
+.pc-stage-case-tag, .pc-stage-fit-hint { position: absolute; z-index: 2; top: 12px; display: inline-block; padding: 6px 8px; border: 1px solid #d3b9b4; background: rgba(251, 245, 242, .92); color: #75434b; font: 8px 'DM Mono', monospace; letter-spacing: .06em; pointer-events: none; }
+.pc-stage-case-tag { left: 12px; }
+.pc-stage-fit-hint { right: 12px; border-color: #4b1522; background: #4b1522; color: #fff6f1; box-shadow: 2px 2px 0 rgba(91, 29, 44, .18); }
+.pc-stage-fit-hint.is-active { border-color: #af3448; background: #af3448; }
+.pc-assembly-complete { min-height: 190px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.pc-complete-stamp { width: 51px; height: 51px; display: grid; place-items: center; margin-bottom: 13px; border: 1px solid #9c4655; border-radius: 50%; color: #9c4655; text-align: center; font: 7px/1.4 'DM Mono', monospace; letter-spacing: .05em; transform: rotate(-8deg); }
+.pc-assembly-complete strong { font: 500 18px 'Playfair Display', serif; }
+.pc-assembly-complete p { margin: 7px 0 0; color: #927478; font-size: 10px; line-height: 1.6; }
+.pc-assembly-fallback { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; color: var(--pc-ink); }
+.pc-fallback-case { position: relative; width: 104px; height: 123px; margin-bottom: 20px; border: 5px solid #73535a; background: #ddc9c3; box-shadow: inset 7px 0 #b49d97, inset -6px 0 #ead9d3; }
+.pc-fallback-case::before { position: absolute; content: ''; inset: 15px 14px 15px 25px; border: 2px solid #779080; background: #e9ddd7; }
+.pc-fallback-case span, .pc-fallback-case i, .pc-fallback-case b { position: absolute; z-index: 1; width: 20px; height: 20px; right: 5px; border: 2px solid #ac3448; border-radius: 50%; }
+.pc-fallback-case span { top: 23px; }.pc-fallback-case i { top: 51px; }.pc-fallback-case b { top: 79px; }
+.pc-assembly-fallback strong { font: 500 21px 'Playfair Display', serif; }
+.pc-assembly-fallback p { max-width: 300px; margin: 8px auto 14px; color: #8e7074; font-size: 11px; line-height: 1.6; }
+.pc-assembly-fallback button { width: auto; min-width: 145px; justify-content: center; }
+@media (max-width: 850px) {
+  .pc-assembly-body { grid-template-columns: minmax(0, 1fr) 240px; gap: 12px; }
+  .pc-assembly-stage { height: 440px; }
+  .pc-next-part { padding: 12px; }
+  .pc-fit-list { padding-right: 12px; padding-left: 12px; }
+}
+@media (max-width: 650px) {
+  .pc-assembly-view { padding: 15px; margin: 23px 0; }
+  .pc-assembly-heading { align-items: flex-start; }
+  .pc-assembly-orbit-note { margin-top: 4px; font-size: 8px; }
+  .pc-assembly-body { grid-template-columns: 1fr; }
+  .pc-assembly-stage { height: min(105vw, 430px); min-height: 300px; }
+  .pc-assembly-rail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(130px, .8fr); }
+  .pc-rail-top { grid-column: 1 / -1; }
+  .pc-next-part { grid-row: 2 / span 2; min-height: 0; border-right: 1px solid #eadbd7; border-bottom: 0; }
+  .pc-fastener-tool { grid-column: 1 / -1; }
+  .pc-fit-list { padding-top: 9px; }
+  .pc-bench-tip { grid-column: 1 / -1; margin-top: 6px; }
+  .pc-assembly-complete { min-height: 180px; }
+}
+@media (max-width: 390px) {
+  .pc-assembly-view { padding: 12px; }
+  .pc-assembly-heading h2 { font-size: 26px; }
+  .pc-assembly-orbit-note { max-width: 112px; text-align: right; line-height: 1.5; }
+  .pc-assembly-rail { grid-template-columns: 1fr; }
+  .pc-rail-top { grid-column: auto; }
+  .pc-next-part { grid-row: auto; border-right: 0; border-bottom: 1px solid #eadbd7; }
+  .pc-next-art { width: 74px; height: 59px; }
+  .pc-bench-tip { grid-column: auto; }
+}
+
 /* Simulator: tactile workshop ledger, oxblood ink, blush paper and machine-shop red. */
 .simulator-shell {
   --sim-ink: #4b1522; --sim-red: #bb3046; --sim-paper: #fbf5f2; --sim-line: #e7d6d3;
@@ -544,10 +656,10 @@
 .sim-category-tabs button:hover { border-color: #dfc8c8; color: var(--sim-ink); }
 .sim-category-tabs button.selected { border-color: #7b2634; background: #7b2634; color: #fff7f2; }
 .sim-part-list { max-height: 580px; overflow-y: auto; scrollbar-color: #d8b8b5 transparent; scrollbar-width: thin; }
-.sim-part-row { min-height: 69px; padding: 9px 12px; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto 36px; align-items: center; gap: 9px; border-bottom: 1px solid #f0e5e2; transition: background .16s ease; }
+.sim-part-row { min-height: 72px; padding: 8px 12px; display: grid; grid-template-columns: 50px minmax(0, 1fr) auto 36px; align-items: center; gap: 9px; border-bottom: 1px solid #f0e5e2; transition: background .16s ease; }
 .sim-part-row:hover { background: #f8eae7; }
-.sim-part-icon { width: 29px; height: 29px; display: grid; place-items: center; background: #f1ddda; color: #943d4a; }
-.sim-part-icon svg { width: 15px; height: 15px; stroke-width: 1.7; }
+.sim-part-icon { width: 50px; height: 42px; display: grid; place-items: center; overflow: hidden; background: #f1ddda; }
+.sim-part-icon .pc-part-artwork { width: 100%; height: 100%; }
 .sim-part-info { min-width: 0; display: grid; gap: 2px; }
 .sim-part-info > span { color: #a3787b; font: 8px 'DM Mono', monospace; letter-spacing: .08em; text-transform: uppercase; }
 .sim-part-info strong { overflow: hidden; color: #54202a; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
@@ -678,7 +790,8 @@
   .sim-select-list { grid-template-columns: 1fr; }
   .sim-check > span { align-items: flex-start; flex-direction: column; gap: 2px; }
   .sim-check small { max-width: 100%; }
-  .sim-part-row { grid-template-columns: 27px minmax(0, 1fr) auto 33px; gap: 6px; padding-inline: 8px; }
+  .sim-part-row { grid-template-columns: 43px minmax(0, 1fr) auto 33px; gap: 6px; padding-inline: 8px; }
+  .sim-part-icon { width: 43px; height: 37px; }
 }
 
 /* Signed-in application: quiet editorial utility, with the existing botanical palette. */

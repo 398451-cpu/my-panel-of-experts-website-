@@ -1,6 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
-import { ArrowDownLeft, ArrowUpRight, Check, Cpu, Gauge, HardDrive, Layers3, MemoryStick, Package, RotateCcw, ShoppingCart, Wrench, X } from 'lucide-react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { ArrowDownLeft, ArrowUpRight, Check, Cpu, Package, RotateCcw, ShoppingCart, Wrench, X } from 'lucide-react';
 import { Link } from 'wouter';
+import { PartArtwork } from '../components/part-artwork';
+import type { AssemblyPart } from '../components/pc-assembly-view';
+
+const PcAssemblyView = lazy(() => import('../components/pc-assembly-view').then((module) => ({ default: module.PcAssemblyView })));
 
 type Category = 'CPU' | 'Motherboard' | 'RAM' | 'GPU' | 'SSD' | 'Power supply' | 'Case' | 'Cooler';
 type Part = {
@@ -16,6 +20,7 @@ type SaveData = { cash: number; inventory: StockItem[]; builds: Build[]; ledger:
 const STORAGE_KEY = 'panel-experts-pc-shop-v1';
 const BENCH_FEE = 150;
 const categories: Category[] = ['CPU', 'Motherboard', 'RAM', 'GPU', 'SSD', 'Power supply', 'Case', 'Cooler'];
+const assemblyOrder: Category[] = ['Motherboard', 'CPU', 'RAM', 'SSD', 'Cooler', 'Power supply', 'GPU'];
 const catalog: Part[] = [
   { id: 'cpu-01', name: 'Aster 5 7600', category: 'CPU', price: 185, market: 205, detail: '6 cores · 3.8 GHz', socket: 'AM5', draw: 95, heat: 95 },
   { id: 'cpu-02', name: 'Aster 7 7800X', category: 'CPU', price: 315, market: 350, detail: '8 cores · 4.2 GHz', socket: 'AM5', draw: 125, heat: 125 },
@@ -79,6 +84,7 @@ export function SimulatorPage({ storageScope }: { storageScope: string }) {
   const [save, setSave] = useState<SaveData>(() => readSave(storageKey));
   const [category, setCategory] = useState<Category | 'All'>('All');
   const [selection, setSelection] = useState<Record<Category, string>>({} as Record<Category, string>);
+  const [assemblyStep, setAssemblyStep] = useState(0);
   const [notice, setNotice] = useState('');
   const [saleBuild, setSaleBuild] = useState<Build | null>(null);
 
@@ -109,7 +115,13 @@ export function SimulatorPage({ storageScope }: { storageScope: string }) {
     return item ? { item, part: catalog.find((part) => part.id === item.partId)! } : null;
   });
   const chosen = selectedParts.filter((entry): entry is { item: StockItem; part: Part } => Boolean(entry));
+  const selectionSignature = chosen.map((entry) => entry.item.uid).join('|');
+  useEffect(() => setAssemblyStep(0), [selectionSignature]);
+  const assemblyParts: AssemblyPart[] = chosen.map(({ part }) => ({ id: part.id, name: part.name, category: part.category, detail: part.detail }));
   const partFor = (kind: Category) => chosen.find((entry) => entry.part.category === kind)?.part;
+  const installedCategories = [...(partFor('Case') ? ['Case'] : []), ...assemblyOrder.slice(0, assemblyStep)];
+  const fittedPartCount = (partFor('Case') ? 1 : 0) + assemblyStep;
+  const nextCategory = assemblyOrder[assemblyStep] ?? null;
   const cpu = partFor('CPU'), board = partFor('Motherboard'), ram = partFor('RAM'), gpu = partFor('GPU'), psu = partFor('Power supply'), pcCase = partFor('Case'), cooler = partFor('Cooler');
   const estimatedLoad = (cpu?.draw ?? 0) + (gpu?.draw ?? 0) + 100;
   const checks = [
@@ -127,7 +139,7 @@ export function SimulatorPage({ storageScope }: { storageScope: string }) {
   const readyBuilds = save.builds.filter((build) => build.status === 'ready');
 
   const assemble = () => {
-    if (!buildReady || save.cash < BENCH_FEE) return;
+    if (!buildReady || assemblyStep < assemblyOrder.length || save.cash < BENCH_FEE) return;
     const parts = chosen.map((entry) => entry.part);
     const ids = new Set(chosen.map((entry) => entry.item.uid));
     const build: Build = { id: newId(), name: `${cpu?.name} / ${gpu?.name}`, parts, originalCost: selectedCost + BENCH_FEE, demand: marketDemand(parts), status: 'ready' };
@@ -136,7 +148,12 @@ export function SimulatorPage({ storageScope }: { storageScope: string }) {
       ledger: [{ id: newId(), kind: 'assembly', label: build.name, amount: -BENCH_FEE, note: 'Bench fee · components consumed', at: new Date().toISOString() }, ...current.ledger],
     }));
     setSelection({} as Record<Category, string>);
+    setAssemblyStep(0);
     setMessage('Build assembled. Your parts are now tied up in this PC.');
+  };
+  const installNextPart = () => {
+    if (!buildReady || assemblyStep >= assemblyOrder.length) return;
+    setAssemblyStep((current) => Math.min(current + 1, assemblyOrder.length));
   };
 
   const quote = (build: Build) => {
@@ -184,7 +201,7 @@ export function SimulatorPage({ storageScope }: { storageScope: string }) {
           </div>
           <div className="sim-part-list">
             {visibleCatalog.map((part) => <article className="sim-part-row" key={part.id} data-testid={`card-part-${part.id}`}>
-              <div className="sim-part-icon">{part.category === 'CPU' ? <Cpu /> : part.category === 'RAM' ? <MemoryStick /> : part.category === 'SSD' ? <HardDrive /> : part.category === 'GPU' ? <Gauge /> : <Layers3 />}</div>
+              <div className="sim-part-icon"><PartArtwork category={part.category} /></div>
               <div className="sim-part-info"><span>{part.category}</span><strong>{part.name}</strong><small>{part.detail}</small></div>
               <div className="sim-part-price"><strong>{money(part.price)}</strong><small>market {money(part.market)}</small></div>
               <button className="sim-buy-button" onClick={() => purchase(part)} disabled={save.cash < part.price} data-testid={`button-buy-${part.id}`} aria-label={`Buy ${part.name}`}><ShoppingCart size={15} /><span>Buy</span></button>
@@ -195,7 +212,7 @@ export function SimulatorPage({ storageScope }: { storageScope: string }) {
 
         <section className="sim-panel assembly-panel">
           <div className="sim-section-head"><div><span className="sim-index">02 / ASSEMBLE</span><h2>Build bench</h2></div><span className="sim-fee">BENCH {money(BENCH_FEE)}</span></div>
-          <p className="sim-panel-copy">Choose one part from each inventory category. Assembly consumes all eight components.</p>
+          <p className="sim-panel-copy">Start with your selected case on the bench, then fit the internal parts into the 3D build.</p>
           <div className="sim-select-list">
             {categories.map((kind) => {
               const options = inventoryByCategory(kind);
@@ -211,7 +228,7 @@ export function SimulatorPage({ storageScope }: { storageScope: string }) {
             <div className="sim-compat-head"><strong>Compatibility check</strong><span>{checks.filter((check) => check.ok).length}/{checks.length} PASS</span></div>
             {checks.map((check) => <div key={check.label} className={`sim-check ${check.ok ? 'pass' : 'fail'}`} data-testid={`check-${check.label.toLowerCase().replaceAll(/[^a-z0-9]+/g, '-')}`}><i>{check.ok ? <Check size={11} /> : <X size={11} />}</i><span><b>{check.label}</b><small>{check.why}</small></span></div>)}
           </div>
-          <div className="sim-assemble-footer"><div><small>PART COST</small><strong>{money(selectedCost)}</strong></div><button onClick={assemble} disabled={!buildReady || save.cash < BENCH_FEE} data-testid="button-assemble"><Wrench size={15} />{!buildReady ? 'Resolve checks to build' : save.cash < BENCH_FEE ? 'Bench fee unavailable' : 'Assemble PC'}</button></div>
+          <div className="sim-assemble-footer"><div><small>PART COST · {fittedPartCount}/8 FITTED</small><strong>{money(selectedCost)}</strong></div><button onClick={assemble} disabled={!buildReady || assemblyStep < assemblyOrder.length || save.cash < BENCH_FEE} data-testid="button-assemble"><Wrench size={15} />{!buildReady ? 'Resolve checks to build' : assemblyStep < assemblyOrder.length ? 'Fit all parts first' : save.cash < BENCH_FEE ? 'Bench fee unavailable' : 'Finish build'}</button></div>
         </section>
 
         <aside className="sim-side-column">
@@ -226,6 +243,17 @@ export function SimulatorPage({ storageScope }: { storageScope: string }) {
           </section>
         </aside>
       </div>
+
+      <Suspense fallback={<section className="pc-assembly-view pc-assembly-loading" aria-label="Loading 3D assembly bench"><span>Preparing the 3D assembly bench…</span></section>}>
+        <PcAssemblyView
+          parts={assemblyParts}
+          installedCategories={installedCategories}
+          nextCategory={nextCategory}
+          canInstall={buildReady}
+          onInstallNext={installNextPart}
+          resetKey={selectionSignature}
+        />
+      </Suspense>
 
       <section className="sim-panel ledger-panel">
         <div className="sim-section-head"><div><span className="sim-index">CASH MOVEMENT</span><h2>Shop ledger</h2></div><span className="sim-count">{save.ledger.length.toString().padStart(2, '0')} ENTRIES</span></div>
