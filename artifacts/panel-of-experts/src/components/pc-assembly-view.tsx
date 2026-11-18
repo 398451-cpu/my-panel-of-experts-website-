@@ -55,6 +55,12 @@ const dropTargetSize: Record<string, [number, number, number]> = {
   Motherboard: [1.8, 2.3, 0.55], CPU: [0.8, 0.8, 0.45], RAM: [0.85, 1.35, 0.45],
   GPU: [2.25, 0.8, 0.75], SSD: [1.35, 0.5, 0.45], 'Power supply': [1.5, 0.9, 0.9], Cooler: [0.95, 1, 0.65],
 };
+const motherboardCablePath: [number, number, number][] = [
+  [1.08, -1.22, 0.27], [1.34, -0.93, 0.35], [1.36, -0.22, 0.31], [1.18, 0.64, 0.18], [0.8, 0.78, 0.13],
+];
+const graphicsCablePath: [number, number, number][] = [
+  [1.06, -1.24, 0.34], [1.35, -1.13, 0.4], [1.34, -0.76, 0.44], [1.02, -0.58, 0.42], [0.72, -0.58, 0.39],
+];
 
 function Box({ position, scale, color, metalness = 0.2, roughness = 0.48 }: {
   position: [number, number, number]; scale: [number, number, number]; color: string; metalness?: number; roughness?: number;
@@ -62,6 +68,21 @@ function Box({ position, scale, color, metalness = 0.2, roughness = 0.48 }: {
   return <mesh position={position} castShadow receiveShadow>
     <boxGeometry args={scale} />
     <meshStandardMaterial color={color} metalness={metalness} roughness={roughness} />
+  </mesh>;
+}
+
+function CableRun({ points, color, radius = 0.025 }: {
+  points: [number, number, number][];
+  color: string;
+  radius?: number;
+}) {
+  const curve = useMemo(
+    () => new THREE.CatmullRomCurve3(points.map((point) => new THREE.Vector3(...point))),
+    [points],
+  );
+  return <mesh castShadow>
+    <tubeGeometry args={[curve, 36, radius, 8, false]} />
+    <meshStandardMaterial color={color} metalness={0.12} roughness={0.58} />
   </mesh>;
 }
 
@@ -93,13 +114,13 @@ function PartModel({ category }: { category: string }) {
 function Chassis({ installed }: { installed: Set<string> }) {
   return <group>
     {/* Open-sided tower shell: the front and left panels are intentionally absent. */}
-    <Box position={[-1.5, 0, 0]} scale={[0.1, 3.55, 2.15]} color="#c8b9b2" metalness={0.48} />
-    <Box position={[1.5, 0, 0]} scale={[0.1, 3.55, 2.15]} color="#c8b9b2" metalness={0.48} />
-    <Box position={[0, 1.73, 0]} scale={[3.1, 0.1, 2.15]} color="#c8b9b2" metalness={0.48} />
-    <Box position={[0, -1.73, 0]} scale={[3.1, 0.1, 2.15]} color="#c8b9b2" metalness={0.48} />
-    <Box position={[0, 0, -0.98]} scale={[3.05, 3.45, 0.09]} color="#ded0c9" metalness={0.28} />
-    <Box position={[0, -1.23, 0.15]} scale={[2.85, 0.62, 1.75]} color="#7e7274" metalness={0.4} />
-    <Box position={[0, -0.9, 0.14]} scale={[2.76, 0.05, 1.65]} color="#b4a49d" />
+    <Box position={[-1.5, 0, 0]} scale={[0.1, 3.55, 2.15]} color="#343a3b" metalness={0.66} roughness={0.34} />
+    <Box position={[1.5, 0, 0]} scale={[0.1, 3.55, 2.15]} color="#343a3b" metalness={0.66} roughness={0.34} />
+    <Box position={[0, 1.73, 0]} scale={[3.1, 0.1, 2.15]} color="#343a3b" metalness={0.66} roughness={0.34} />
+    <Box position={[0, -1.73, 0]} scale={[3.1, 0.1, 2.15]} color="#343a3b" metalness={0.66} roughness={0.34} />
+    <Box position={[0, 0, -0.98]} scale={[3.05, 3.45, 0.09]} color="#59605c" metalness={0.38} />
+    <Box position={[0, -1.23, 0.15]} scale={[2.85, 0.62, 1.75]} color="#353b3b" metalness={0.62} />
+    <Box position={[0, -0.9, 0.14]} scale={[2.76, 0.05, 1.65]} color="#777976" metalness={0.44} />
     <Box position={[-1.23, -0.54, -0.78]} scale={[0.42, 0.68, 0.24]} color="#a79790" />
     <Fan position={[-1.5, 0.93, 0.57]} size={0.34} />
     <Fan position={[-1.5, 0.08, 0.57]} size={0.34} color="#d3a59a" />
@@ -124,6 +145,8 @@ function Chassis({ installed }: { installed: Set<string> }) {
     {installed.has('SSD') && <group position={[-0.67, -0.17, -0.3]}><PartModel category="SSD" /></group>}
     {installed.has('Power supply') && <group position={[0.72, -1.2, -0.12]}><PartModel category="Power supply" /></group>}
     {installed.has('Cooler') && <group position={[-0.12, 0.42, -0.1]}><PartModel category="Cooler" /></group>}
+    {installed.has('Power supply') && <CableRun points={motherboardCablePath} color="#171b1b" />}
+    {installed.has('Power supply') && <CableRun points={graphicsCablePath} color="#9f2e3d" radius={0.034} />}
 
     {!installed.has('CPU') && <Slot position={[-0.12, 0.42, -0.28]} />}
     {!installed.has('RAM') && <Slot position={[0.65, 0.3, -0.26]} />}
@@ -151,24 +174,50 @@ function ScrewHead({ id, position, removed = false, completed = false, enabled, 
   id: string; position: [number, number, number]; removed?: boolean; completed?: boolean; enabled: boolean; onTurn: (id: string) => void;
 }) {
   if (removed) return <group position={position}>
-    <mesh rotation={[Math.PI / 2, 0, 0]}>
-      <cylinderGeometry args={[0.054, 0.054, 0.018, 16]} />
-      <meshStandardMaterial color="#5b5551" metalness={0.62} roughness={0.56} />
-    </mesh>
+    <mesh rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.105, 0.105, 0.018, 24]} /><meshStandardMaterial color="#302b2b" metalness={0.48} roughness={0.62} /></mesh>
+    <mesh position={[0, 0, 0.014]}><torusGeometry args={[0.09, 0.012, 6, 20]} /><meshStandardMaterial color="#e2be78" metalness={0.72} roughness={0.3} /></mesh>
   </group>;
   return <group position={position} rotation={[0, 0, completed ? 0.52 : enabled ? -0.12 : 0]} onClick={(event) => { event.stopPropagation(); onTurn(id); }} onPointerOver={(event) => { document.body.style.cursor = enabled ? 'crosshair' : 'pointer'; event.stopPropagation(); }} onPointerOut={() => { document.body.style.cursor = ''; }}>
     <mesh rotation={[Math.PI / 2, 0, 0]} castShadow>
-      <cylinderGeometry args={[0.052, 0.052, 0.035, 20]} />
-      <meshStandardMaterial color={completed ? '#b9ae99' : enabled ? '#c84755' : '#77736d'} metalness={0.72} roughness={0.3} />
+      <cylinderGeometry args={[0.12, 0.12, 0.026, 24]} />
+      <meshStandardMaterial color="#332d2d" metalness={0.66} roughness={0.34} />
     </mesh>
-    <mesh position={[0, 0, 0.022]}>
-      <boxGeometry args={[0.045, 0.008, 0.008]} />
-      <meshBasicMaterial color="#292625" />
+    <mesh rotation={[Math.PI / 2, 0, 0]} castShadow>
+      <cylinderGeometry args={[0.098, 0.098, 0.038, 24]} />
+      <meshStandardMaterial color={completed ? '#f1d698' : enabled ? '#ed5360' : '#d4c9b6'} metalness={0.78} roughness={0.25} />
     </mesh>
-    <mesh position={[0, 0, 0.023]} rotation={[0, 0, Math.PI / 2]}>
-      <boxGeometry args={[0.045, 0.008, 0.008]} />
-      <meshBasicMaterial color="#292625" />
+    <mesh position={[0, 0, 0.025]}>
+      <torusGeometry args={[0.105, 0.012, 6, 24]} />
+      <meshStandardMaterial color={enabled ? '#ff7880' : '#b59465'} metalness={0.64} roughness={0.35} />
     </mesh>
+    <mesh position={[0, 0, 0.052]}>
+      <boxGeometry args={[0.076, 0.016, 0.01]} />
+      <meshBasicMaterial color="#292525" />
+    </mesh>
+    <mesh position={[0, 0, 0.053]} rotation={[0, 0, Math.PI / 2]}>
+      <boxGeometry args={[0.076, 0.016, 0.01]} />
+      <meshBasicMaterial color="#292525" />
+    </mesh>
+    <mesh position={[0.05, 0.055, 0.053]}><sphereGeometry args={[0.009, 8, 8]} /><meshBasicMaterial color="#fff0c9" /></mesh>
+  </group>;
+}
+
+function WorkshopBackdrop() {
+  return <group>
+    <Box position={[0, 1.02, -2.7]} scale={[9.5, 5.5, 0.14]} color="#d7c5bb" metalness={0.08} roughness={0.9} />
+    <Box position={[0, 1.86, -2.59]} scale={[9.5, 0.08, 0.12]} color="#a9494e" metalness={0.18} roughness={0.6} />
+    <Box position={[0, -0.92, -2.59]} scale={[9.5, 0.055, 0.12]} color="#a88e80" metalness={0.12} roughness={0.74} />
+    {[-3.6, -2.7, -1.8, -0.9, 0, 0.9, 1.8, 2.7, 3.6].map((x) =>
+      [-0.45, 0.15, 0.75, 1.35].map((y) => <mesh key={`${x}-${y}`} position={[x, y, -2.61]}><cylinderGeometry args={[0.026, 0.026, 0.018, 12]} /><meshStandardMaterial color="#8b766b" metalness={0.3} roughness={0.6} /></mesh>),
+    )}
+    {/* Wall-mounted parts trays and a compact task lamp sit behind the work area. */}
+    <Box position={[-3.25, 1.08, -2.48]} scale={[1.1, 1.15, 0.22]} color="#bda89b" metalness={0.2} />
+    <Box position={[-3.25, 1.62, -2.34]} scale={[1.18, 0.09, 0.25]} color="#a33a49" metalness={0.3} />
+    {[-3.58, -3.25, -2.92].map((x, index) => <Box key={x} position={[x, 1.05, -2.33]} scale={[0.19, 0.58 + (index % 2) * 0.18, 0.05]} color={index === 1 ? '#e2d5c8' : '#d5bca8'} metalness={0.12} />)}
+    <Box position={[3.05, 1.56, -2.48]} scale={[1.35, 0.08, 0.3]} color="#8b4c4c" metalness={0.24} />
+    <Box position={[3.05, 1.16, -2.48]} scale={[1.35, 0.08, 0.3]} color="#8b4c4c" metalness={0.24} />
+    {[-0.37, 0, 0.37].map((x) => <Box key={x} position={[3.05 + x, 1.34, -2.45]} scale={[0.025, 0.4, 0.19]} color="#d8c8b9" metalness={0.15} />)}
+    <Box position={[2.9, 2.12, -2.43]} scale={[1.35, 0.055, 0.055]} color="#e4c59a" metalness={0.45} roughness={0.35} />
   </group>;
 }
 
@@ -207,6 +256,22 @@ function ScrewdriverModel() {
       <torusGeometry args={[0.092, 0.013, 6, 18]} />
       <meshStandardMaterial color="#d5c1aa" metalness={0.5} roughness={0.38} />
     </mesh>
+  </group>;
+}
+
+function LooseFastenerTray({ caseScrews }: { caseScrews: string[] }) {
+  if (!caseScrews.length) return null;
+  return <group position={[2.16, -1.9, 0.55]}>
+    <Box position={[0, 0.035, 0]} scale={[0.78, 0.07, 0.56]} color="#303536" metalness={0.48} roughness={0.38} />
+    <Box position={[0, 0.09, -0.25]} scale={[0.82, 0.045, 0.06]} color="#9c3a46" metalness={0.34} />
+    <Box position={[0, 0.09, 0.25]} scale={[0.82, 0.045, 0.06]} color="#9c3a46" metalness={0.34} />
+    <Box position={[-0.38, 0.09, 0]} scale={[0.06, 0.045, 0.48]} color="#9c3a46" metalness={0.34} />
+    <Box position={[0.38, 0.09, 0]} scale={[0.06, 0.045, 0.48]} color="#9c3a46" metalness={0.34} />
+    {caseScrews.map((id, index) => <group key={id} position={[-0.22 + (index % 3) * 0.22, 0.14, -0.12 + Math.floor(index / 3) * 0.22]}>
+      <mesh><cylinderGeometry args={[0.075, 0.061, 0.07, 16]} /><meshStandardMaterial color="#d9c395" metalness={0.82} roughness={0.27} /></mesh>
+      <mesh position={[0, 0.038, 0]}><boxGeometry args={[0.08, 0.009, 0.012]} /><meshBasicMaterial color="#312d2b" /></mesh>
+      <mesh position={[0, 0.039, 0]} rotation={[0, Math.PI / 2, 0]}><boxGeometry args={[0.08, 0.009, 0.012]} /><meshBasicMaterial color="#312d2b" /></mesh>
+    </group>)}
   </group>;
 }
 
@@ -295,10 +360,13 @@ function AssemblyScene({ parts, installed, pendingCategory, nextCategory, canIns
   if (pendingCategory) shown.add(pendingCategory);
   const canDrag = Boolean(nextPart && panelRemoved && canInstall && !pendingCategory && !installed.has(nextKind));
   return <>
-    <color attach="background" args={['#f2e5e1']} />
-    <ambientLight intensity={1.45} />
-    <directionalLight position={[4, 7, 5]} intensity={2.1} castShadow shadow-mapSize={[1024, 1024]} />
-    <directionalLight position={[-4, 2, -2]} intensity={0.65} color="#e5a59e" />
+    <color attach="background" args={['#d7c4ba']} />
+    <fog attach="fog" args={['#d7c4ba', 11, 21]} />
+    <ambientLight intensity={1.05} />
+    <directionalLight position={[4, 7, 5]} intensity={2.35} castShadow shadow-mapSize={[1024, 1024]} />
+    <directionalLight position={[-4, 2, -2]} intensity={1.05} color="#f0b7a7" />
+    <pointLight position={[1.7, 3.3, 2.1]} intensity={22} distance={8} color="#ffe1bf" />
+    <WorkshopBackdrop />
     <group ref={workbenchRef} position={[0, -0.15, 0]} scale={caseScale}>
       <Chassis installed={shown} />
       <GlassSidePanel removed={panelRemoved} caseScrews={caseScrews} screwdriverActive={screwdriverActive} onTurnScrew={onTurnScrew} />
@@ -311,6 +379,7 @@ function AssemblyScene({ parts, installed, pendingCategory, nextCategory, canIns
       <mesh position={[0, -1.89, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[6, 4.5]} /><meshStandardMaterial color="#eadad4" roughness={0.92} />
       </mesh>
+      <LooseFastenerTray caseScrews={caseScrews} />
       {canDrag && <>
         <DropTarget category={nextKind} active={dragging} />
         <DraggablePart category={nextKind} start={floatingPosition} enabled={canDrag} workbenchRef={workbenchRef} setDragging={setDragging} onDrop={onDropPart} />

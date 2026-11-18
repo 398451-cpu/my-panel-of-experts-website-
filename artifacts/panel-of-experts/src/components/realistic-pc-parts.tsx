@@ -95,7 +95,14 @@ function Fan({
 }
 
 function Screw({ position, color = '#c2b99f' }: { position: Point3; color?: string }) {
-  return <Cylinder position={position} radius={0.035} depth={0.025} color={color} />;
+  return (
+    <group position={position}>
+      <Cylinder position={[0, 0, -0.005]} radius={0.047} depth={0.018} color="#262b29" metalness={0.62} />
+      <Cylinder position={[0, 0, 0.012]} radius={0.034} depth={0.022} color={color} metalness={0.82} />
+      <Box position={[0, 0, 0.026]} size={[0.043, 0.009, 0.006]} color="#292b29" metalness={0.1} />
+      <Box position={[0, 0, 0.027]} size={[0.009, 0.043, 0.006]} color="#292b29" metalness={0.1} />
+    </group>
+  );
 }
 
 function Motherboard() {
@@ -138,6 +145,12 @@ function Motherboard() {
       {[-0.44, -0.14, 0.16, 0.46].map((y) => (
         <Box key={y} position={[0.36, y, 0.065]} size={[0.1, 0.12, 0.045]} color="#182322" metalness={0.3} />
       ))}
+      {/* Fine copper traces and red-edged diagnostic accents make the board read as a populated PCB. */}
+      {[-0.62, -0.36, -0.1, 0.18, 0.44].map((x, index) => (
+        <Box key={x} position={[x, -0.28 + (index % 2) * 0.11, 0.056]} size={[0.014, 0.48, 0.012]} color="#b58d54" metalness={0.62} />
+      ))}
+      <Box position={[-0.67, -0.94, 0.14]} size={[0.33, 0.05, 0.035]} color="#a83b49" metalness={0.38} roughness={0.42} />
+      {[-0.72, -0.61, -0.5].map((x) => <Box key={x} position={[x, -0.94, 0.163]} size={[0.035, 0.018, 0.012]} color="#d8c6a4" metalness={0.72} />)}
     </group>
   );
 }
@@ -163,6 +176,8 @@ function Ram() {
         <group key={x} position={[x, 0, 0]}>
           <Box position={[0, 0, 0]} size={[0.16, 1.14, 0.1]} color="#1d2524" metalness={0.46} roughness={0.34} />
           <Box position={[0, 0.05, 0.057]} size={[0.145, 0.72, 0.025]} color={index ? '#737d78' : '#8a8172'} metalness={0.46} roughness={0.4} />
+          <Box position={[0, 0.48, 0.074]} size={[0.145, 0.08, 0.025]} color={index ? '#a83b49' : '#c64a52'} metalness={0.42} roughness={0.35} />
+          <Box position={[0, -0.48, 0.074]} size={[0.145, 0.07, 0.025]} color="#b7a77e" metalness={0.58} roughness={0.33} />
           {[-0.24, -0.08, 0.08, 0.24].map((y) => (
             <Box key={y} position={[0, y + 0.05, 0.075]} size={[0.1, 0.09, 0.018]} color="#252c2a" metalness={0.36} />
           ))}
@@ -178,6 +193,7 @@ function Gpu() {
     <group>
       <Box position={[0, 0, 0]} size={[2.18, 0.57, 0.64]} color="#252a2a" metalness={0.48} roughness={0.34} />
       <Box position={[0, 0.3, 0]} size={[2.04, 0.045, 0.56]} color="#424845" metalness={0.55} />
+      <Box position={[0, 0.332, 0.02]} size={[1.72, 0.024, 0.44]} color="#a93a49" metalness={0.38} roughness={0.32} />
       <Box position={[0, -0.31, 0]} size={[1.72, 0.055, 0.12]} color="#c3a45b" metalness={0.7} />
       <Box position={[-1.11, 0, 0]} size={[0.09, 0.61, 0.7]} color="#aaa99e" metalness={0.76} />
       <Box position={[-1.12, 0.19, 0.37]} size={[0.08, 0.09, 0.06]} color="#242827" metalness={0.35} />
@@ -187,6 +203,7 @@ function Gpu() {
           <Fan position={[x, 0, 0.35]} radius={0.22} blades={7} hub={index === 1 ? '#c4a85e' : '#96968e'} />
         </group>
       ))}
+      {[-0.9, -0.82, 0.82, 0.9].map((x) => <Box key={x} position={[x, 0, 0.34]} size={[0.018, 0.42, 0.018]} color="#d5c7ac" metalness={0.58} />)}
       <Box position={[0.53, 0.15, -0.34]} size={[0.78, 0.15, 0.12]} color="#454b47" metalness={0.56} />
       <Box position={[0.85, 0.15, -0.35]} size={[0.18, 0.2, 0.13]} color="#97968d" metalness={0.72} />
     </group>
@@ -271,6 +288,13 @@ function Case() {
       {/* Rear vent, top mesh panel and feet */}
       <Box position={[-0.55, 0.25, -0.11]} size={[0.035, 0.54, 0.65]} color="#272d2b" metalness={0.42} />
       <Box position={[0, 0.94, 0]} size={[0.86, 0.025, 0.86]} color="#68706a" metalness={0.48} />
+      {/* Slotted top exhaust and a narrow red front spine echo the shop's enamel finish. */}
+      {[-0.34, -0.22, -0.1, 0.02, 0.14, 0.26, 0.38].map((x) => (
+        <Box key={x} position={[x, 0.958, -0.02]} size={[0.035, 0.012, 0.64]} color="#303735" metalness={0.36} />
+      ))}
+      <Box position={[0.44, 0.02, 0.66]} size={[0.055, 1.72, 0.035]} color="#a83b49" metalness={0.42} roughness={0.32} />
+      <Box position={[0.49, -0.77, 0.64]} size={[0.12, 0.035, 0.035]} color="#d8c8b5" metalness={0.7} />
+      <Box position={[0.49, -0.68, 0.64]} size={[0.12, 0.035, 0.035]} color="#d8c8b5" metalness={0.7} />
       {[-0.48, 0.48].map((x) =>
         [-0.4, 0.4].map((z) => <Box key={`${x}-${z}`} position={[x, -0.97, z]} size={[0.22, 0.08, 0.22]} color="#262c2a" metalness={0.36} />),
       )}

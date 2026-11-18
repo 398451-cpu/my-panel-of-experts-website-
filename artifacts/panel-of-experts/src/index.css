@@ -518,6 +518,42 @@
   .pc-bench-tip { grid-column: auto; }
 }
 
+/* The assembly viewport reads as a lit repair bay rather than a floating model. */
+.pc-assembly-stage {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(246, 228, 216, .25), transparent 61%),
+    linear-gradient(145deg, #d9c7bd 0%, #cdb7ad 52%, #b99b91 100%);
+  box-shadow: inset 0 0 0 8px rgba(111, 64, 62, .045), inset 0 -24px 50px rgba(79, 38, 41, .12);
+}
+.pc-assembly-stage::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(93, 50, 49, .12), transparent 8%, transparent 92%, rgba(93, 50, 49, .12)),
+    linear-gradient(180deg, rgba(255, 244, 227, .11), transparent 30%, transparent 82%, rgba(69, 39, 38, .09));
+}
+.pc-assembly-stage canvas { position: relative; z-index: 0; }
+.pc-stage-fit-hint { box-shadow: 0 2px 0 rgba(91, 29, 44, .25), 0 5px 18px rgba(91, 29, 44, .16); }
+.pc-fastener-tool { background: linear-gradient(135deg, #f8eeea, #f2e3df); }
+.pc-fastener-actions button {
+  width: 31px;
+  height: 29px;
+  border-color: #8f6b68;
+  background: #fffaf2;
+  color: #61202b;
+  font-weight: 700;
+  box-shadow: 0 2px 0 rgba(90, 39, 43, .12);
+}
+.pc-fastener-actions button:hover:not(:disabled) { transform: translateY(-1px); }
+.pc-fastener-actions button:disabled { opacity: .62; }
+@media (max-width: 650px) {
+  .pc-assembly-stage::after { background: linear-gradient(180deg, rgba(255,244,227,.08), transparent 27%, transparent 83%, rgba(69,39,38,.07)); }
+}
+
 /* Simulator: tactile workshop ledger, oxblood ink, blush paper and machine-shop red. */
 .simulator-shell {
   --sim-ink: #4b1522; --sim-red: #bb3046; --sim-paper: #fbf5f2; --sim-line: #e7d6d3;
