@@ -1,4 +1,4 @@
-import { Canvas, type ThreeEvent, useThree } from '@react-three/fiber';
+import { Canvas, type ThreeEvent, useFrame, useThree } from '@react-three/fiber';
 import { ContactShadows, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import { Suspense, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
@@ -86,6 +86,25 @@ function CableRun({ points, color, radius = 0.025 }: {
   </mesh>;
 }
 
+function RgbRing({ position, radius, tube = 0.02 }: {
+  position: [number, number, number];
+  radius: number;
+  tube?: number;
+}) {
+  const material = useRef<THREE.MeshStandardMaterial>(null);
+  const elapsed = useRef(0);
+  useFrame((_, delta) => {
+    elapsed.current += delta;
+    const hue = (elapsed.current * 0.13 + radius * 0.17) % 1;
+    material.current?.color.setHSL(hue, 0.94, 0.56);
+    material.current?.emissive.setHSL(hue, 0.9, 0.28);
+  });
+  return <mesh position={position}>
+    <torusGeometry args={[radius, tube, 8, 36]} />
+    <meshStandardMaterial ref={material} color="#ff4055" emissive="#ff4055" emissiveIntensity={0.8} metalness={0.12} roughness={0.3} />
+  </mesh>;
+}
+
 function Fan({ position, size = 0.28, color = '#a72f43' }: { position: [number, number, number]; size?: number; color?: string }) {
   return <group position={position}>
     <mesh rotation={[0, 0, 0]} castShadow>
@@ -96,6 +115,8 @@ function Fan({ position, size = 0.28, color = '#a72f43' }: { position: [number, 
       <torusGeometry args={[size * 0.78, 0.018, 8, 32]} />
       <meshStandardMaterial color={color} metalness={0.25} roughness={0.3} />
     </mesh>
+    <RgbRing position={[0, 0, 0.045]} radius={size * 0.91} tube={0.025} />
+    <RgbRing position={[0, 0, 0.048]} radius={size * 0.68} tube={0.012} />
     <mesh position={[0, 0.04, 0.065]}>
       <cylinderGeometry args={[size * 0.16, size * 0.16, 0.045, 16]} />
       <meshStandardMaterial color="#c7837e" metalness={0.45} roughness={0.3} />

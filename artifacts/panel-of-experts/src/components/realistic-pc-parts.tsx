@@ -1,5 +1,6 @@
-import { useMemo } from 'react';
-import { Shape, ShapeGeometry } from 'three';
+import { useMemo, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
+import { Shape, ShapeGeometry, type MeshBasicMaterial, type MeshStandardMaterial } from 'three';
 
 type Point3 = [number, number, number];
 type Size3 = [number, number, number];
@@ -85,12 +86,45 @@ function Fan({
         <torusGeometry args={[radius * 0.84, 0.018, 6, 32]} />
         <meshStandardMaterial color="#696d6a" metalness={0.58} roughness={0.36} />
       </mesh>
+      <RgbRing position={[0, 0, 0.052]} radius={radius * 0.98} tube={0.022} />
       {Array.from({ length: blades }, (_, index) => (
         <FanBlade key={index} angle={(index * Math.PI * 2) / blades} radius={radius} />
       ))}
       <Cylinder position={[0, 0, 0.08]} radius={radius * 0.2} depth={0.09} color={hub} />
       <Cylinder position={[0, 0, 0.13]} radius={radius * 0.075} depth={0.015} color="#555b59" />
     </group>
+  );
+}
+
+function RgbRing({ position, radius, tube }: { position: Point3; radius: number; tube: number }) {
+  const material = useRef<MeshStandardMaterial>(null);
+  const elapsed = useRef(0);
+  useFrame((_, delta) => {
+    elapsed.current += delta;
+    const hue = (elapsed.current * 0.13 + radius * 0.17) % 1;
+    material.current?.color.setHSL(hue, 0.94, 0.56);
+    material.current?.emissive.setHSL(hue, 0.9, 0.28);
+  });
+  return (
+    <mesh position={position}>
+      <torusGeometry args={[radius, tube, 8, 36]} />
+      <meshStandardMaterial ref={material} color="#ff4055" emissive="#ff4055" emissiveIntensity={0.8} metalness={0.12} roughness={0.3} />
+    </mesh>
+  );
+}
+
+function RgbStrip({ position, size }: { position: Point3; size: Size3 }) {
+  const material = useRef<MeshBasicMaterial>(null);
+  const elapsed = useRef(0);
+  useFrame((_, delta) => {
+    elapsed.current += delta;
+    material.current?.color.setHSL((elapsed.current * 0.13 + position[0] * 0.07) % 1, 0.95, 0.58);
+  });
+  return (
+    <mesh position={position}>
+      <boxGeometry args={size} />
+      <meshBasicMaterial ref={material} color="#ff4055" toneMapped={false} />
+    </mesh>
   );
 }
 
@@ -177,6 +211,7 @@ function Ram() {
           <Box position={[0, 0, 0]} size={[0.16, 1.14, 0.1]} color="#1d2524" metalness={0.46} roughness={0.34} />
           <Box position={[0, 0.05, 0.057]} size={[0.145, 0.72, 0.025]} color={index ? '#737d78' : '#8a8172'} metalness={0.46} roughness={0.4} />
           <Box position={[0, 0.48, 0.074]} size={[0.145, 0.08, 0.025]} color={index ? '#a83b49' : '#c64a52'} metalness={0.42} roughness={0.35} />
+          <RgbStrip position={[0, 0.49, 0.093]} size={[0.13, 0.035, 0.015]} />
           <Box position={[0, -0.48, 0.074]} size={[0.145, 0.07, 0.025]} color="#b7a77e" metalness={0.58} roughness={0.33} />
           {[-0.24, -0.08, 0.08, 0.24].map((y) => (
             <Box key={y} position={[0, y + 0.05, 0.075]} size={[0.1, 0.09, 0.018]} color="#252c2a" metalness={0.36} />
@@ -193,7 +228,7 @@ function Gpu() {
     <group>
       <Box position={[0, 0, 0]} size={[2.18, 0.57, 0.64]} color="#252a2a" metalness={0.48} roughness={0.34} />
       <Box position={[0, 0.3, 0]} size={[2.04, 0.045, 0.56]} color="#424845" metalness={0.55} />
-      <Box position={[0, 0.332, 0.02]} size={[1.72, 0.024, 0.44]} color="#a93a49" metalness={0.38} roughness={0.32} />
+      <RgbStrip position={[0, 0.332, 0.26]} size={[1.72, 0.035, 0.025]} />
       <Box position={[0, -0.31, 0]} size={[1.72, 0.055, 0.12]} color="#c3a45b" metalness={0.7} />
       <Box position={[-1.11, 0, 0]} size={[0.09, 0.61, 0.7]} color="#aaa99e" metalness={0.76} />
       <Box position={[-1.12, 0.19, 0.37]} size={[0.08, 0.09, 0.06]} color="#242827" metalness={0.35} />
@@ -292,7 +327,7 @@ function Case() {
       {[-0.34, -0.22, -0.1, 0.02, 0.14, 0.26, 0.38].map((x) => (
         <Box key={x} position={[x, 0.958, -0.02]} size={[0.035, 0.012, 0.64]} color="#303735" metalness={0.36} />
       ))}
-      <Box position={[0.44, 0.02, 0.66]} size={[0.055, 1.72, 0.035]} color="#a83b49" metalness={0.42} roughness={0.32} />
+      <RgbStrip position={[0.44, 0.02, 0.68]} size={[0.055, 1.72, 0.035]} />
       <Box position={[0.49, -0.77, 0.64]} size={[0.12, 0.035, 0.035]} color="#d8c8b5" metalness={0.7} />
       <Box position={[0.49, -0.68, 0.64]} size={[0.12, 0.035, 0.035]} color="#d8c8b5" metalness={0.7} />
       {[-0.48, 0.48].map((x) =>
